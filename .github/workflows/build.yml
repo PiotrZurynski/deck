@@ -1,0 +1,66 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal
+
+      - name: Test
+        run: cargo test --release
+
+      # Virtual camera DLL (MSBuild). /PDBALTPATH keeps build paths out of the binary.
+      - name: Build softcam.dll
+        shell: pwsh
+        run: |
+          $env:_LINK_ = '/PDBALTPATH:%_PDB% /Brepro'
+          $sc = "$PWD\third_party\softcam"
+          $ms = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
+          & $ms "$sc\src\softcam\softcam.vcxproj" /p:Configuration=Release /p:Platform=x64 "/p:SolutionDir=$sc\" /v:minimal /nologo
+          New-Item -ItemType Directory -Force "$sc\bin" | Out-Null
+          Copy-Item "$sc\dist\bin\x64\softcam.dll" "$sc\bin\softcam.dll"
+
+      # deck.exe + DeckSetup.exe (paths remapped, tests of the installer included)
+      - name: Build installer
+        shell: pwsh
+        run: ./build-installer.ps1
+
+      - name: SHA-256
+        shell: pwsh
+        run: |
+          $f = 'installer/target/release/DeckSetup.exe'
+          "$((Get-FileHash $f -Algorithm SHA256).Hash)  DeckSetup.exe" | Tee-Object -FilePath installer/target/release/DeckSetup.exe.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeckSetup
+          path: |
+            installer/target/release/DeckSetup.exe
+            installer/target/release/DeckSetup.exe.sha256
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: DeckSetup
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" DeckSetup.exe DeckSetup.exe.sha256 --repo "$GITHUB_REPOSITORY" --generate-notes
