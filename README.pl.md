@@ -5,7 +5,7 @@
 🇬🇧 [English version](README.md)
 
 Deck to mały program na Windows (`deck.exe`: małe okno i ikona w zasobniku, napisany w Rust) oraz strona, którą otwierasz na telefonie z ekranu głównego.
-Połóż telefon w uchwycie przy klawiaturze i masz klawisze multimedialne, głośność, statystyki, powiadomienia i wirtualną kamerkę.
+Połóż telefon w uchwycie przy klawiaturze ewentualnie oprzyj o kubek i masz klawisze multimedialne, głośność, statystyki, powiadomienia i wirtualną kamerkę.
 Wszystko zostaje w Twojej sieci lokalnej: bez konta, bez chmury, bez telemetrii.
 
 <p align="center">
