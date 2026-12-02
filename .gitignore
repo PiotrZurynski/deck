@@ -1,0 +1,47 @@
+﻿# Build
+/target
+/installer/target/
+/installer/payload/
+/third_party/softcam/bin/
+/third_party/softcam/**/x64/
+/third_party/softcam/**/Debug/
+/third_party/softcam/**/Release/
+/third_party/softcam/**/dist/
+/third_party/softcam/.vs/
+/tools/vcamtest/target/
+target-dev/
+*.pdb
+*.obj
+
+# Dane uruchomieniowe i sekrety — NIGDY do repozytorium
+# (program trzyma je w %LOCALAPPDATA%\Deck, ale na wszelki wypadek:)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+ca.name
+tokens.json
+cert.names
+deck.log
+*.log
+theme.txt
+settings.json
+sensor.json*
+custom-image*
+gifs/
+config.toml
+!config.example.toml
+test.flag
+
+# Narzedzia / edytory / pliki robocze
+.claude/
+CLAUDE.local.md
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store

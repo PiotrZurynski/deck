@@ -1,0 +1,25 @@
+# Przykladowa konfiguracja Decka / Example Deck configuration.
+#
+# Plik uzytkownika lezy w:  %LOCALAPPDATA%\Deck\config.toml
+# Zwykle NIE musisz go edytowac: program tworzy go sam, a urzadzenia dopisuje
+# przycisk "Dodaj telefon" w oknie Decka. Plik przeladowuje sie po zapisaniu.
+#
+# The real config lives in %LOCALAPPDATA%\Deck\config.toml and is created by the
+# app. You normally do not need to touch it.
+
+# Adres, na ktorym nasluchuje serwer. 0.0.0.0 = dostepny w sieci lokalnej (Wi-Fi).
+bind = "0.0.0.0"
+
+# Port HTTPS (zmiana wymaga restartu programu).
+port = 8443
+
+# Adresy IP urzadzen, ktore moga sie laczyc (w cudzyslowie!).
+# Dopisywane automatycznie po zatwierdzeniu telefonu na komputerze.
+allowed_ips = []
+# allowed_ips = ["192.168.1.50", "192.168.1.51"]
+
+# Dodatkowe nazwy hostow w certyfikacie serwera (zwykle puste).
+cert_hosts = []
+
+# Aplikacje, ktorymi steruje przycisk glosnosci (obok "System").
+volume_apps = ["Spotify", "Firefox"]

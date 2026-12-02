@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deck: konfiguracja telefonu</title>
+<style>
+  :root{--bg:#0d0f14;--card:#171a22;--line:#2a2f3c;--txt:#eef0f5;--dim:#9aa1b2;--acc:#ff7a45;--ok:#3ecf8e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 -apple-system,system-ui,sans-serif;
+       padding:max(20px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 40px max(18px,env(safe-area-inset-left))}
+  h1{font-size:26px;margin:4px 0 2px;letter-spacing:.5px}
+  .sub{color:var(--dim);margin:0 0 18px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 12px;display:flex;gap:14px}
+  .n{flex:0 0 32px;height:32px;border-radius:50%;background:var(--acc);color:#1a0d06;font-weight:800;display:grid;place-items:center}
+  .step.done .n{background:var(--ok)}
+  .step b{display:block;margin-bottom:2px}
+  .step p{margin:0;color:var(--dim)}
+  .path{color:var(--txt);font-weight:600}
+  a.btn{display:block;text-align:center;margin:10px 0 2px;padding:14px;border-radius:14px;background:var(--acc);color:#1a0d06;
+        font-weight:800;text-decoration:none;font-size:17px}
+  #st{display:flex;align-items:center;gap:10px;margin:16px 2px 6px;color:var(--dim)}
+  #st i{width:14px;height:14px;border-radius:50%;border:2px solid var(--dim);border-top-color:transparent;animation:r 1s linear infinite}
+  #st.ok{color:var(--ok)} #st.ok i{animation:none;border-color:var(--ok);background:var(--ok)}
+  @keyframes r{to{transform:rotate(360deg)}}
+  .warn{background:#3a1d12;border:1px solid #7a3a20;border-radius:14px;padding:12px 14px;margin:0 0 14px;display:none}
+  .fp{color:var(--dim);font-size:13px;margin-top:18px}
+  .fp code{color:var(--txt);font:600 13px ui-monospace,monospace}
+  .alt{color:var(--dim);font-size:13px;margin-top:6px} .alt a{color:var(--dim)}
+  #lang{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:flex;gap:8px}
+  #lang button{background:none;border:3px solid var(--line);border-radius:10px;padding:0;cursor:pointer;overflow:hidden;line-height:0;opacity:.6}
+  #lang button svg{width:42px;height:28px;display:block}
+  #lang button.sel{border-color:var(--acc);opacity:1}
+</style>
+</head>
+<body>
+<div id="lang"><button data-l="pl" aria-label="Polski" title="Polski"><svg viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="5" fill="#fff"/><rect y="5" width="16" height="5" fill="#dc143c"/></svg></button><button data-l="en" aria-label="English" title="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="gbc"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#gbc)" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg></button></div>
+<h1>DECK</h1>
+<p class="sub" data-en="One-time setup of your <span class='dev'>phone</span>: about 30 seconds.">Jednorazowa konfiguracja <span data-dev="tabletu">telefonu</span>: około 30 sekund.</p>
+
+<div class="warn" id="notsafari" data-en="Open this page in <b>Safari</b>. Other browsers on iPhone cannot install the certificate.">Otwórz tę stronę w <b>Safari</b>. Inne przeglądarki na iPhonie nie potrafią zainstalować certyfikatu.</div>
+
+<div id="ios">
+<div class="step" id="s1"><div class="n">1</div><div>
+  <b data-en="Download the Deck certificate">Pobierz certyfikat Decka</b>
+  <p data-en="When asked about the configuration profile, tap <span class=&quot;path&quot;>Allow</span>.">Na pytanie o profil konfiguracji stuknij <span class="path">Zezwól</span>.</p>
+  <a class="btn" href="/cert.crt" data-en="Download certificate">Pobierz certyfikat</a>
+</div></div>
+
+<div class="step"><div class="n">2</div><div>
+  <b data-en="Install the profile">Zainstaluj profil</b>
+  <p data-en="Open <span class=&quot;path&quot;>Settings</span> → at the top <span class=&quot;path&quot;>Profile Downloaded</span> → <span class=&quot;path&quot;>Install</span> (your <span class=&quot;dev&quot;>phone</span> passcode) → <span class=&quot;path&quot;>Install</span>.">Otwórz <span class="path">Ustawienia</span> → na górze <span class="path">Pobrano profil</span> → <span class="path">Zainstaluj</span> (kod <span data-dev="tabletu">telefonu</span>) → <span class="path">Zainstaluj</span>.</p>
+</div></div>
+
+<div class="step"><div class="n">3</div><div>
+  <b data-en="Turn on trust">Włącz zaufanie</b>
+  <p data-en="<span class=&quot;path&quot;>Settings → General → About</span> → at the very bottom <span class=&quot;path&quot;>Certificate Trust Settings</span> → turn on <span class=&quot;path&quot;>Deck</span> → <span class=&quot;path&quot;>Continue</span>. This item only appears after the profile is installed."><span class="path">Ustawienia → Ogólne → Informacje</span> → na samym dole <span class="path">Ustawienia zaufania certyfikatów</span> → włącz <span class="path">Deck</span> → <span class="path">Dalej</span>. Ta pozycja pojawia się dopiero po zainstalowaniu profilu.</p>
+</div></div>
+
+<div class="step"><div class="n">4</div><div>
+  <b data-en="Come back here, to Safari">Wróć tutaj, do Safari</b>
+  <p data-en="The page will move on to Deck by itself. On the computer confirm “Yes, it's mine”.">Strona sama przejdzie do Decka. Na komputerze potwierdź „Tak, to mój”.</p>
+</div></div>
+
+</div>
+
+<div id="android" hidden>
+<div class="step"><div class="n">1</div><div>
+  <b data-en="Download the Deck certificate">Pobierz certyfikat Decka</b>
+  <p data-en="The file goes to <span class=&quot;path&quot;>Downloads</span>. If Chrome says “File can’t be downloaded securely”, tap <span class=&quot;path&quot;>Keep</span>.">Plik trafi do <span class="path">Pobranych</span>. Jeśli Chrome napisze „Nie można bezpiecznie pobrać pliku”, wybierz <span class="path">Zachowaj</span>.</p>
+  <a class="btn" href="/cert.crt" data-en="Download certificate">Pobierz certyfikat</a>
+</div></div>
+
+<div class="step"><div class="n">2</div><div>
+  <b data-en="Install it as a CA certificate">Zainstaluj go jako certyfikat CA</b>
+  <p data-en="<span class=&quot;path&quot;>Settings → Security &amp;amp; privacy → More security settings → Encryption &amp;amp; credentials → Install a certificate → CA certificate</span> → <span class=&quot;path&quot;>Install anyway</span> → pick the downloaded file <span class=&quot;path&quot;>cert.crt</span>.
+  Names differ between manufacturers: the easiest is to search Settings for <span class=&quot;path&quot;>CA certificate</span>. Android only allows this if a screen lock (PIN, pattern or password) is set."><span class="path">Ustawienia → Bezpieczeństwo i prywatność → Więcej ustawień → Szyfrowanie i dane logowania → Zainstaluj certyfikat → Certyfikat CA</span> → <span class="path">Zainstaluj mimo to</span> → wybierz pobrany plik <span class="path">cert.crt</span>.
+  Nazwy różnią się między producentami: najprościej wpisać w wyszukiwarkę Ustawień <span class="path">certyfikat CA</span>. Android pozwoli na to tylko przy ustawionej blokadzie ekranu (PIN, wzór lub hasło).</p>
+</div></div>
+
+<div class="step"><div class="n">3</div><div>
+  <b data-en="Come back here, to Chrome">Wróć tutaj, do Chrome</b>
+  <p data-en="The page will move on to Deck by itself. On the computer confirm “Yes, it's mine”.">Strona sama przejdzie do Decka. Na komputerze potwierdź „Tak, to mój”.</p>
+</div></div>
+</div>
+
+<div id="st"><i></i><span data-en="Waiting for your <span class='dev'>phone</span> to trust the certificate…">Czekam, aż <span data-dev="tablet">telefon</span> zaufa certyfikatowi…</span></div>
+
+<p class="fp" data-en="Certificate fingerprint: <code>__FP__</code> (the Deck window on the computer shows the same).">Odcisk certyfikatu: <code>__FP__</code> (taki sam pokazuje okno Decka na komputerze).</p>
+<p class="alt" id="alt-ios" data-en="Still waiting? Check that the profile is installed (Settings → General → VPN &amp;amp; Device Management) and that trust is enabled.">Strona dalej czeka? Sprawdź, czy profil jest zainstalowany (Ustawienia → Ogólne → VPN i zarządzanie urządzeniami) i czy zaufanie jest włączone.</p>
+<p class="alt" id="alt-android" hidden data-en="Still waiting? Check <span class='path'>Encryption &amp;amp; credentials → Trusted credentials → User</span>: Deck should be listed there. Use Chrome (Firefox on Android does not trust user certificates).">Strona dalej czeka? Sprawdź <span class="path">Szyfrowanie i dane logowania → Zaufane dane logowania → Użytkownik</span>: powinien tam być Deck. Używaj Chrome (Firefox na Androidzie nie ufa certyfikatom użytkownika).</p>
+
+<script>
+  const qs=new URLSearchParams(location.search);
+  const code=(qs.get('c')||'').replace(/\D/g,'').slice(0,6);
+  // język: ?lang=en > wybór na tej stronie > język wybrany w programie na komputerze > język telefonu
+  const SRV='__LANG__';
+  let L=['pl','en'].includes(qs.get('lang'))?qs.get('lang'):(localStorage.lang||(['pl','en'].includes(SRV)?SRV:((navigator.language||'pl').toLowerCase().startsWith('pl')?'pl':'en')));
+  const https='https://'+location.host+'/';
+  const ua=navigator.userAgent;
+  // iPad przedstawia się jak Mac z ekranem dotykowym
+  const tab=/iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  function apply(){
+    document.documentElement.lang=L;
+    document.querySelectorAll('[data-en]').forEach(e=>{if(e.dataset.pl===undefined)e.dataset.pl=e.innerHTML;e.innerHTML=L==='en'?e.dataset.en:e.dataset.pl});
+    if(tab){document.querySelectorAll('[data-dev]').forEach(e=>e.textContent=e.dataset.dev);document.querySelectorAll('.dev').forEach(e=>e.textContent='tablet')}
+    document.title=L==='en'?(tab?'Deck: tablet setup':'Deck: phone setup'):(tab?'Deck: konfiguracja tabletu':'Deck: konfiguracja telefonu');
+    document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('sel',b.dataset.l===L));
+  }
+  document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;localStorage.lang=L;apply()});
+  apply();
+  if(/Android/.test(ua)){
+    for(const id of ['ios','alt-ios'])document.getElementById(id).hidden=true;
+    for(const id of ['android','alt-android'])document.getElementById(id).hidden=false;
+  }
+  if(/iPhone|iPad/.test(ua)&&/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua))document.getElementById('notsafari').style.display='block';
+  // Telefon ufa certyfikatowi, gdy obrazek z https:// się wczyta (bez zaufania Safari go odrzuca).
+  let busy=false,timer=0;
+  function probe(){
+    if(busy)return;busy=true;clearTimeout(timer);
+    const i=new Image();
+    i.onload=()=>{
+      const st=document.getElementById('st');st.className='ok';st.lastChild.textContent=L==='en'?'Done! Taking you to Deck…':'Gotowe! Przechodzę do Decka…';
+      setTimeout(()=>location.replace(https+(code?'#pair='+code:'')),600);
+    };
+    i.onerror=()=>{busy=false;timer=setTimeout(probe,1500)};
+    i.src=https+'icon.png?t='+Date.now();
+  }
+  probe();
+  // po powrocie z Ustawień sprawdź od razu
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')probe()});
+</script>
+</body>
+</html>
