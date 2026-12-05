@@ -63,4 +63,10 @@ jobs:
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" DeckSetup.exe DeckSetup.exe.sha256 --repo "$GITHUB_REPOSITORY" --generate-notes
+        run: |
+          # A release created by hand for this tag wins: don't fail, don't overwrite its files.
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists, skipping."
+          else
+            gh release create "$GITHUB_REF_NAME" DeckSetup.exe DeckSetup.exe.sha256 --repo "$GITHUB_REPOSITORY" --generate-notes
+          fi
