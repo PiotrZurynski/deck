@@ -543,13 +543,18 @@ unsafe fn draw_left(hdc: HDC, s: f32, p: &Pal, f: &Fonts, st: &mut St, v: &View)
         // motyw (ten sam na telefonie i w oknie): kółko w kolorach motywu, wybrany ma obwódkę
         let ty = y + 60;
         let custom_on = v.theme == "wlasny";
-        card(hdc, s, &p, (20, ty, 340, ty + if custom_on { 142 } else { 92 }));
+        // kółka w rzędach po 5 (8 motywów = 2 rzędy); karta rośnie w dół o dodatkowy rząd
+        const PER_ROW: usize = 5;
+        const ROW_H: i32 = 50;
+        let rows = crate::status::THEMES.len().div_ceil(PER_ROW) as i32;
+        let extra = (rows - 1) * ROW_H;
+        card(hdc, s, &p, (20, ty, 340, ty + extra + if custom_on { 142 } else { 92 }));
         text(hdc, f.small, p.dim, tr!("MOTYW", "THEME"), (px(38, s), px(ty + 10, s), px(320, s), px(ty + 28, s)), DT_LEFT | DT_VCENTER);
         for (i, t) in crate::status::THEMES.iter().enumerate() {
             let a = Act::Theme(i as u8);
             let tp = palette(t);
-            let cx = 44 + i as i32 * 38;
-            let cy = ty + 58;
+            let cx = 52 + (i % PER_ROW) as i32 * 64;
+            let cy = ty + 58 + (i / PER_ROW) as i32 * ROW_H;
             let grow = st.ease(format!("{a:?}"), if st.is_hover(a) { 3.0 } else { 0.0 });
             let r = 15 + grow.round() as i32;
             if v.theme == *t {
@@ -561,7 +566,7 @@ unsafe fn draw_left(hdc: HDC, s: f32, p: &Pal, f: &Fonts, st: &mut St, v: &View)
                 // „+”: własny motyw z wybranych kolorów
                 text(hdc, f.btn, on_color(tp.accent), "+", (px(cx - 10, s), px(cy - 11, s), px(cx + 10, s), px(cy + 9, s)), DT_CENTER | DT_VCENTER);
             }
-            st.hits.push(Hit { r: (px(cx - 19, s), px(cy - 21, s), px(cx + 19, s), px(cy + 21, s)), a });
+            st.hits.push(Hit { r: (px(cx - 24, s), px(cy - 23, s), px(cx + 24, s), px(cy + 23, s)), a });
         }
         if custom_on {
             // kolory wiodące własnego motywu: kliknięcie otwiera wybór koloru Windows
@@ -570,9 +575,9 @@ unsafe fn draw_left(hdc: HDC, s: f32, p: &Pal, f: &Fonts, st: &mut St, v: &View)
             for (i, (name, c)) in cols.iter().enumerate() {
                 let x = 36 + i as i32 * 60;
                 let a = Act::CustomColor(i as u8);
-                let rr = (px(x, s), px(ty + 88, s), px(x + 48, s), px(ty + 112, s));
+                let rr = (px(x, s), px(ty + extra + 88, s), px(x + 48, s), px(ty + extra + 112, s));
                 rrect(hdc, rr, px(8, s), *c, p.line, if st.is_hover(a) { px(3, s) } else { px(1, s).max(1) });
-                text(hdc, f.small, p.dim, name, (px(x - 6, s), px(ty + 114, s), px(x + 54, s), px(ty + 132, s)), DT_CENTER | DT_VCENTER);
+                text(hdc, f.small, p.dim, name, (px(x - 6, s), px(ty + extra + 114, s), px(x + 54, s), px(ty + extra + 132, s)), DT_CENTER | DT_VCENTER);
                 st.hits.push(Hit { r: rr, a });
             }
         }
