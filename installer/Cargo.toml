@@ -1,6 +1,6 @@
 [package]
 name = "decksetup"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 build = "build.rs"
 description = "Instalator Decka (DeckSetup.exe): jeden plik z deck.exe, softcam.dll i bibliotekami C++"

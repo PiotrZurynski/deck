@@ -28,7 +28,7 @@ Wszystko zostaje w Twojej sieci lokalnej: bez konta, bez chmury, bez telemetrii.
 11. [Temperatura CPU](#temperatura-cpu)
 12. [Język](#język) · [Ustawienia i pliki](#ustawienia-i-pliki)
 13. [Rozwiązywanie problemów](#rozwiązywanie-problemów)
-14. [Aktualizacja i odinstalowanie](#aktualizacja-i-odinstalowanie)
+14. [Aktualizacja i odinstalowanie](#aktualizacja-i-odinstalowanie) · [Co nowego](#co-nowego)
 15. [Bezpieczeństwo](#bezpieczeństwo) · [Budowanie ze źródeł](#budowanie-ze-źródeł) · [Licencja](#licencja)
 
 ## Co dostajesz
@@ -358,6 +358,15 @@ Przed wklejeniem usuń z dziennika wszystko, co prywatne.
 
 - **Aktualizacja:** pobierz nowy `DeckSetup.exe` i uruchom go. Znajdzie istniejącą instalację; parowanie, certyfikaty i ustawienia zostają.
 - **Odinstalowanie:** *Ustawienia → Aplikacje → Zainstalowane aplikacje → Deck → Odinstaluj*. Zapyta, czy usunąć też Twoje ustawienia (domyślnie nie). Usuwa regułę zapory, kamerę wirtualną i program pomocniczy.
+
+## Co nowego
+
+**0.1.1**
+- Nowy motyw **Night**: ciemny granat ze stonowanymi przyciskami, nie męczy oczu wieczorem. Działa na stronie na telefonie i w oknie na komputerze (patrz [Motywy](#motywy)).
+- Wybór motywu w oknie Decka to teraz dwa rzędy po pięć kółek, więc mieści się wszystkich osiem motywów.
+
+**0.1.0**
+- Pierwsze publiczne wydanie.
 
 ## Bezpieczeństwo
 

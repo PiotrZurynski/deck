@@ -27,7 +27,7 @@ Put the phone in a holder next to your keyboard and you get media keys, volume, 
 11. [CPU temperature](#cpu-temperature)
 12. [Language](#language) · [Settings and files](#settings-and-files)
 13. [Troubleshooting](#troubleshooting)
-14. [Update and uninstall](#update-and-uninstall)
+14. [Update and uninstall](#update-and-uninstall) · [What's new](#whats-new)
 15. [Security](#security) · [Build from source](#build-from-source) · [License](#license)
 
 ## What you get
@@ -355,6 +355,15 @@ Please remove anything private from the log first.
 
 - **Update:** download the new `DeckSetup.exe` and run it. It finds the existing installation; pairing, certificates and settings stay.
 - **Uninstall:** *Settings → Apps → Installed apps → Deck → Uninstall*. It asks whether to also delete your settings (off by default). It removes the firewall rule, the virtual camera and the helper.
+
+## What's new
+
+**0.1.1**
+- New **Night** theme: dark navy with muted buttons, easy on the eyes in the evening. It works on the phone page and in the PC window (see [Themes](#themes)).
+- The theme picker in the Deck window is now two rows of five dots, so all eight themes fit.
+
+**0.1.0**
+- First public release.
 
 ## Security
 
