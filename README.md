@@ -38,7 +38,7 @@ Put the phone in a holder next to your keyboard and you get media keys, volume, 
 - **CPU / GPU / RAM** usage and temperatures.
 - **Notification tiles** for the microphone, Discord and "Claude Code finished".
 - **Your phone's camera as a virtual webcam**: "Deck Virtual Camera" shows up in Discord, Teams, Zoom, OBS… (OBS is not required).
-- **Seven themes**, a drag-and-drop **layout editor**, and your own **GIF or image** on the phone screen.
+- **Eight themes**, a drag-and-drop **layout editor**, and your own **GIF or image** on the phone screen.
 - **Two languages**, English and Polish.
 
 ## What you need
@@ -159,7 +159,7 @@ Which apps the volume button controls is set in the config (`volume_apps`, see [
 
 ## Themes
 
-Deck has **seven themes**. They change the colors and the character of both the phone page and the PC window.
+Deck has **eight themes**. They change the colors and the character of both the phone page and the PC window.
 Pick one with the **colored dots** in the Deck window (left column, *Theme*) or with the **palette button** on the phone. Both stay in sync.
 
 <table>
@@ -173,10 +173,11 @@ Pick one with the **colored dots** in the Deck window (left column, *Theme*) or 
 </tr>
 <tr>
 <td align="center"><img src="docs/img/en/theme-pastel.png" width="420"><br><b>Pastel</b><br><sub>Soft lilac, pink and mint, rounded and light.</sub></td>
-<td align="center"><img src="docs/img/en/theme-holiday.png" width="420"><br><b>Holiday</b><br><sub>Dark green with string lights and snow. Can also add lights and snow to your camera picture.</sub></td>
+<td align="center"><img src="docs/img/en/theme-night.png" width="420"><br><b>Night</b><br><sub>Dark navy with muted buttons, easy on the eyes for evening use. Dark on the phone and in the PC window.</sub></td>
 </tr>
 <tr>
-<td align="center" colspan="2"><img src="docs/img/en/theme-custom.png" width="420"><br><b>Custom</b><br><sub>Your own colors: the last dot (with a +).</sub></td>
+<td align="center"><img src="docs/img/en/theme-holiday.png" width="420"><br><b>Holiday</b><br><sub>Dark green with string lights and snow. Can also add lights and snow to your camera picture.</sub></td>
+<td align="center"><img src="docs/img/en/theme-custom.png" width="420"><br><b>Custom</b><br><sub>Your own colors: the last dot (with a +).</sub></td>
 </tr>
 </table>
 

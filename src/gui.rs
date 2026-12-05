@@ -263,6 +263,23 @@ fn palette(theme: &str) -> Pal {
             bw: 0,
             rad: 24,
         },
+        "night" => Pal {
+            // night: ciemny granat, fioletowy akcent
+            bg: 0x0b0d13,
+            card: 0x161923,
+            line: 0x272c3d,
+            txt: 0xdfe2ee,
+            dim: 0x7e849a,
+            accent: 0x4a4496,
+            accent_txt: 0xe6e8f5,
+            ok: 0x1f7a5e,
+            warn: 0x8f6528,
+            off: 0x2f3447,
+            shadow: (0, 4),
+            shadow_col: 0x040509,
+            bw: 2,
+            rad: 22,
+        },
         _ => Pal {
             // brutal
             bg: 0xffd43b,

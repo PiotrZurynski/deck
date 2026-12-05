@@ -548,7 +548,7 @@ unsafe fn draw_left(hdc: HDC, s: f32, p: &Pal, f: &Fonts, st: &mut St, v: &View)
         for (i, t) in crate::status::THEMES.iter().enumerate() {
             let a = Act::Theme(i as u8);
             let tp = palette(t);
-            let cx = 42 + i as i32 * 44;
+            let cx = 44 + i as i32 * 38;
             let cy = ty + 58;
             let grow = st.ease(format!("{a:?}"), if st.is_hover(a) { 3.0 } else { 0.0 });
             let r = 15 + grow.round() as i32;
@@ -561,7 +561,7 @@ unsafe fn draw_left(hdc: HDC, s: f32, p: &Pal, f: &Fonts, st: &mut St, v: &View)
                 // „+”: własny motyw z wybranych kolorów
                 text(hdc, f.btn, on_color(tp.accent), "+", (px(cx - 10, s), px(cy - 11, s), px(cx + 10, s), px(cy + 9, s)), DT_CENTER | DT_VCENTER);
             }
-            st.hits.push(Hit { r: (px(cx - 21, s), px(cy - 21, s), px(cx + 21, s), px(cy + 21, s)), a });
+            st.hits.push(Hit { r: (px(cx - 19, s), px(cy - 21, s), px(cx + 19, s), px(cy + 21, s)), a });
         }
         if custom_on {
             // kolory wiodące własnego motywu: kliknięcie otwiera wybór koloru Windows

@@ -39,7 +39,7 @@ Wszystko zostaje w Twojej sieci lokalnej: bez konta, bez chmury, bez telemetrii.
 - **CPU / GPU / RAM**: użycie i temperatury.
 - **Kafelki powiadomień**: mikrofon, Discord i „Claude Code skończył”.
 - **Kamera telefonu jako wirtualna kamerka**: „Deck Virtual Camera” widać w Discordzie, Teams, Zoomie, OBS… (OBS nie jest potrzebny).
-- **Siedem motywów**, edytor **układu** przeciągnij-i-upuść oraz własny **GIF lub obraz** na ekranie telefonu.
+- **Osiem motywów**, edytor **układu** przeciągnij-i-upuść oraz własny **GIF lub obraz** na ekranie telefonu.
 - **Dwa języki**, polski i angielski.
 
 ## Czego potrzebujesz
@@ -162,7 +162,7 @@ Którymi aplikacjami steruje przycisk głośności, ustawia się w konfiguracji 
 
 ## Motywy
 
-Deck ma **siedem motywów**. Zmieniają kolory i charakter strony na telefonie oraz okna na komputerze.
+Deck ma **osiem motywów**. Zmieniają kolory i charakter strony na telefonie oraz okna na komputerze.
 Wybierzesz je **kolorowymi kółkami** w oknie Decka (lewa kolumna, *Motyw*) albo **przyciskiem palety** na telefonie. Oba miejsca są zsynchronizowane.
 
 <table>
@@ -176,10 +176,11 @@ Wybierzesz je **kolorowymi kółkami** w oknie Decka (lewa kolumna, *Motyw*) alb
 </tr>
 <tr>
 <td align="center"><img src="docs/img/pl/theme-pastel.png" width="420"><br><b>Pastel</b><br><sub>Delikatny liliowy, róż i mięta, zaokrąglony i lekki.</sub></td>
-<td align="center"><img src="docs/img/pl/theme-holiday.png" width="420"><br><b>Święta</b><br><sub>Ciemna zieleń z lampkami i śniegiem. Lampki i śnieg można dodać też do obrazu z kamery.</sub></td>
+<td align="center"><img src="docs/img/pl/theme-night.png" width="420"><br><b>Night</b><br><sub>Ciemny granat ze stonowanymi przyciskami, nie męczy oczu wieczorem. Ciemny na telefonie i w oknie na komputerze.</sub></td>
 </tr>
 <tr>
-<td align="center" colspan="2"><img src="docs/img/pl/theme-custom.png" width="420"><br><b>Własny</b><br><sub>Twoje kolory: ostatnie kółko (z plusem).</sub></td>
+<td align="center"><img src="docs/img/pl/theme-holiday.png" width="420"><br><b>Święta</b><br><sub>Ciemna zieleń z lampkami i śniegiem. Lampki i śnieg można dodać też do obrazu z kamery.</sub></td>
+<td align="center"><img src="docs/img/pl/theme-custom.png" width="420"><br><b>Własny</b><br><sub>Twoje kolory: ostatnie kółko (z plusem).</sub></td>
 </tr>
 </table>
 

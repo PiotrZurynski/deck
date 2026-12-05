@@ -65,6 +65,13 @@ html[data-theme=pastel]{--txt:#2b2a3a;--line:#e1def2;--paper:#fff;--boxbg:#fff;-
   --sh:0 8px 22px rgba(120,108,180,.18);--sh2:0 5px 14px rgba(120,108,180,.16);--sh3:0 3px 10px rgba(120,108,180,.16);--shp:0 1px 4px rgba(120,108,180,.2);--sh4:0 14px 36px rgba(120,108,180,.3);
   --press:scale(.97);--press2:scale(.95);--rad:24px;--rad2:20px;--rad3:16px;--rad4:28px;
   --fill-ok:var(--green);--fill-warn:var(--orange);--fill-bad:var(--pink);--d1:#f9d3dc;--d2:#d9d8fb;--dop:.95;--scrim:rgba(43,42,58,.4)}
+/* 7. night — ciemny granat, miękkie krawędzie, fioletowy akcent; do grania i pracy wieczorem (nie męczy oczu) */
+html[data-theme=night]{--txt:#dfe2ee;--line:#272c3d;--paper:#161923;--boxbg:#161923;--field:#1f2330;--bg:#0b0d13;
+  --pink:#4a4496;--play:#4a4496;--playfg:#e6e8f5;--green:#1f7a5e;--blue:#2c5a94;--orange:#8f6528;--claude:#8a4b38;--discord:#3d4491;--dim:#7e849a;
+  --onacc:#eceef7;--icfg:#e6e8f5;--bw:1.5px;--bw2:1.5px;--shx:0px;--shy:4px;
+  --sh:0 8px 22px rgba(0,0,0,.5);--sh2:0 5px 14px rgba(0,0,0,.45);--sh3:0 3px 10px rgba(0,0,0,.45);--shp:0 1px 4px rgba(0,0,0,.55);--sh4:0 14px 36px rgba(0,0,0,.65);
+  --press:scale(.97);--press2:scale(.95);--rad:22px;--rad2:18px;--rad3:14px;--rad4:26px;
+  --fill-ok:var(--green);--fill-warn:var(--orange);--fill-bad:#a8364a;--d1:#14172a;--d2:#10131e;--dop:1;--scrim:rgba(0,0,0,.7)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;color:var(--txt);
   font:700 14px "Avenir Next","Helvetica Neue",system-ui,-apple-system,sans-serif}
@@ -695,6 +702,7 @@ const THEMES=[
   {id:'mono',name:'Mono',sw:['#f4f1ea','#111','#e6e1d5','#6b665b']},
   {id:'zoo',name:'Zoo',sw:['#bfe3b4','#f08a3c','#7ccf7a','#5b3a29']},
   {id:'pastel',name:'Pastel',sw:['#eef0fa','#f4a7b9','#9fe0cf','#b3b1f7']},
+  {id:'night',name:'Night',sw:['#0b0d13','#4a4496','#1f7a5e','#dfe2ee']},
   {id:'swieta',name:'Święta',sw:['#1f5a3d','#d7263d','#f2c14e','#fffaf2']},
   {id:'wlasny',name:'Własny',sw:[]},
 ];

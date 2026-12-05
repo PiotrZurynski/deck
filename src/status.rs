@@ -35,7 +35,7 @@ pub struct Status {
     pub cert_fp: Mutex<String>,
 }
 
-pub const THEMES: [&str; 7] = ["brutal", "aptivo", "mono", "zoo", "pastel", "swieta", "wlasny"];
+pub const THEMES: [&str; 8] = ["brutal", "aptivo", "mono", "zoo", "pastel", "night", "swieta", "wlasny"];
 
 pub static ST: LazyLock<Status> = LazyLock::new(|| Status {
     code: Mutex::new(String::new()),
