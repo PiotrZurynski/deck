@@ -13,7 +13,7 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Rust toolchain
         run: rustup toolchain install stable --profile minimal
@@ -43,7 +43,7 @@ jobs:
           $f = 'installer/target/release/DeckSetup.exe'
           "$((Get-FileHash $f -Algorithm SHA256).Hash)  DeckSetup.exe" | Tee-Object -FilePath installer/target/release/DeckSetup.exe.sha256
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: DeckSetup
           path: |
@@ -57,7 +57,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: DeckSetup
       - name: Create release
