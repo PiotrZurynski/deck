@@ -72,6 +72,32 @@ html[data-theme=night]{--txt:#dfe2ee;--line:#272c3d;--paper:#161923;--boxbg:#161
   --sh:0 8px 22px rgba(0,0,0,.5);--sh2:0 5px 14px rgba(0,0,0,.45);--sh3:0 3px 10px rgba(0,0,0,.45);--shp:0 1px 4px rgba(0,0,0,.55);--sh4:0 14px 36px rgba(0,0,0,.65);
   --press:scale(.97);--press2:scale(.95);--rad:22px;--rad2:18px;--rad3:14px;--rad4:26px;
   --fill-ok:var(--green);--fill-warn:var(--orange);--fill-bad:#a8364a;--d1:#14172a;--d2:#10131e;--dop:1;--scrim:rgba(0,0,0,.7)}
+/* ===== CIEMNE WARIANTY (księżyc w wyborze motywu): ten sam charakter motywu, ciemne tło i przygaszone kolory; html[data-mode=dark] ustawia applyTheme() ===== */
+html[data-theme=brutal][data-mode=dark]{--txt:#f3eee0;--line:#e9e4d4;--paper:#2c2c38;--boxbg:#2c2c38;--field:#363644;--bg:#1f1f29;
+  --pink:#c2527a;--play:#c2527a;--playfg:#fff;--green:#2f9d5c;--blue:#4b57d0;--orange:#c9772e;--claude:#a9553a;--discord:#4752c4;--dim:#9a96a8;
+  --onacc:#fff;--icfg:#fff;--sh:4px 4px 0 #000;--sh2:3px 3px 0 #000;--sh3:2px 2px 0 #000;--shp:1px 1px 0 #000;--sh4:6px 6px 0 #000;
+  --fill-bad:#c2527a;--d1:#2a2a38;--d2:#262633;--scrim:rgba(0,0,0,.7)}
+html[data-theme=aptivo][data-mode=dark]{--txt:#f3e9dc;--line:#d9c9b4;--paper:#2f2723;--boxbg:#2f2723;--field:#3a312c;--bg:#231d19;
+  --pink:#c2543e;--play:#c2543e;--playfg:#fff;--green:#3f9a7a;--blue:#3b74b8;--orange:#c98a22;--claude:#b0654a;--discord:#4a55b8;--dim:#a39587;
+  --onacc:#fff;--icfg:#fff;--sh:0 4px 0 #0f0b09;--sh2:0 3px 0 #0f0b09;--sh3:0 2px 0 #0f0b09;--shp:0 1px 0 #0f0b09;--sh4:0 6px 0 #0f0b09;
+  --fill-bad:#c2543e;--d1:#2d241f;--d2:#3a2e55;--dop:.55;--scrim:rgba(0,0,0,.65)}
+html[data-theme=mono][data-mode=dark]{--txt:#f4f1ea;--line:#f4f1ea;--paper:#161616;--boxbg:#161616;--field:#222;--bg:#0d0d0d;
+  --pink:#161616;--play:#f4f1ea;--playfg:#111;--green:#2b2b2b;--blue:#f4f1ea;--orange:#2b2b2b;--claude:#f4f1ea;--discord:#f4f1ea;--dim:#9a968c;
+  --onacc:#f4f1ea;--icfg:#111;--fill-ok:#f4f1ea;--fill-warn:#8a857a;--fill-bad:repeating-linear-gradient(45deg,#f4f1ea 0 4px,#161616 4px 8px);--scrim:rgba(0,0,0,.7)}
+html[data-theme=mono][data-mode=dark] .tile.mic.muted .ic{background:#f4f1ea}
+html[data-theme=mono][data-mode=dark] .tile.mic.muted .ic svg{fill:#111}
+html[data-theme=mono][data-mode=dark] .tile.mic.muted .ic::after{background:#111}
+html[data-theme=mono][data-mode=dark] .tile .dot,html[data-theme=mono][data-mode=dark] .chip.err{background:#161616}
+html[data-theme=mono][data-mode=dark] #app #notif.icons .tile .ic svg{fill:#111}
+html[data-theme=zoo][data-mode=dark]{--txt:#f1e6d0;--line:#c9a27c;--paper:#2b2a22;--boxbg:#2b2a22;--field:#37352b;--bg:#1d2e22;
+  --pink:#d27a30;--play:#d27a30;--playfg:#fff;--green:#4f9e55;--blue:#4a86b5;--orange:#c99a35;--claude:#a9553a;--discord:#4752c4;--dim:#b09a85;
+  --onacc:#fff;--icfg:#fff;--sh:0 5px 0 #0c140e;--sh2:0 4px 0 #0c140e;--sh3:0 3px 0 #0c140e;--shp:0 1px 0 #0c140e;--sh4:0 7px 0 #0c140e;
+  --fill-bad:#c4503a;--scrim:rgba(0,0,0,.65)}
+html[data-theme=zoo][data-mode=dark] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' shape-rendering='crispEdges'%3E%3Cg fill='%23ffffff' fill-opacity='.05'%3E%3Crect x='10' y='6' width='4' height='4'/%3E%3Crect x='18' y='6' width='4' height='4'/%3E%3Crect x='6' y='14' width='4' height='4'/%3E%3Crect x='22' y='14' width='4' height='4'/%3E%3Crect x='12' y='16' width='8' height='8'/%3E%3Crect x='46' y='42' width='4' height='4'/%3E%3Crect x='54' y='42' width='4' height='4'/%3E%3Crect x='42' y='50' width='4' height='4'/%3E%3Crect x='58' y='50' width='4' height='4'/%3E%3Crect x='48' y='52' width='8' height='8'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-theme=pastel][data-mode=dark]{--txt:#e6e4f7;--line:#343760;--paper:#252740;--boxbg:#252740;--field:#2e3050;--bg:#1a1b2e;
+  --pink:#c07a92;--play:#c07a92;--playfg:#fff;--green:#5faa98;--blue:#7977c9;--orange:#c29270;--claude:#b9765f;--discord:#6a76c9;--dim:#9a99bb;
+  --onacc:#fff;--icfg:#fff;--sh:0 8px 22px rgba(0,0,0,.45);--sh2:0 5px 14px rgba(0,0,0,.4);--sh3:0 3px 10px rgba(0,0,0,.4);--shp:0 1px 4px rgba(0,0,0,.5);--sh4:0 14px 36px rgba(0,0,0,.6);
+  --fill-bad:#c07a92;--d1:#22243d;--d2:#1f2138;--dop:1;--scrim:rgba(0,0,0,.6)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;touch-action:manipulation;color:var(--txt);
   font:700 14px "Avenir Next","Helvetica Neue",system-ui,-apple-system,sans-serif}
@@ -312,6 +338,16 @@ button.k.vpad.drag .chev{opacity:.9}
 .themes button.sel{box-shadow:inset 0 0 0 3px var(--play)}   /* wewnętrzna ramka zamiast zewnętrznego pierścienia: rozmiar i środek się nie zmieniają */
 .themes .sw{display:flex;justify-content:center}.themes .sw i{width:14px;height:14px;border-radius:50%;margin-left:-5px;border:1.5px solid rgba(0,0,0,.35)}
 .themes .sw i:first-child{margin-left:0}
+/* słońce / księżyc nad siatką motywów */
+.modes{display:flex;justify-content:center;gap:10px;margin:0 0 10px}
+.modes button{all:unset;cursor:pointer;box-sizing:border-box;width:56px;height:38px;display:flex;align-items:center;justify-content:center;background:var(--field);
+  border:var(--bw2) solid var(--line);border-radius:var(--rad3);box-shadow:var(--sh3);transition:transform .05s}
+.modes button:active{transform:var(--press2);box-shadow:var(--shp)}
+.modes button{color:var(--txt)}
+.modes button svg{width:24px;height:24px;fill:currentColor}
+.modes button.sel{background:var(--play);color:var(--playfg)}
+html[data-theme=mono][data-mode=dark] .nwrap .tile .ic svg{fill:#111}
+html[data-theme=mono][data-mode=dark] #app #notif.icons .tile.mic .ic svg,html[data-theme=mono][data-mode=dark] .nwrap .tile.mic .ic svg{fill:#f4f1ea}
 
 /* ---- własny obraz / GIF (włączany w panelu ustawień na komputerze) ---- */
 /* blok GIF: obraz w karcie; z powiadomieniami w L (kolumna z prawej + wiersz na dole) albo odwróconym L (kolumna z lewej) */
@@ -435,7 +471,9 @@ body.cam .tile .tx{display:none}
   <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9.5v5h3.5l4.5 4V5.5l-4.5 4zM14.2 9.2l2.3 2.3 2.3-2.3 1.6 1.6-2.3 2.2 2.3 2.3-1.6 1.6-2.3-2.3-2.3 2.3-1.6-1.6 2.3-2.3-2.3-2.2z"/></symbol>
   <symbol id="i-flip" viewBox="0 0 24 24"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.73 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></symbol>
-  <symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A3.6 3.6 0 0 0 21 11c0-4.4-4-8-9-8zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></symbol>
+  <symbol id="i-theme"viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A3.6 3.6 0 0 0 21 11c0-4.4-4-8-9-8zM6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></symbol>
   <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 3v12.3A3.5 3.5 0 1 0 11 18.5V8.2l8-1.6v6.7A3.5 3.5 0 1 0 21 16.5V3z"/></symbol>
   <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2.5l5-3v11l-5-3V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 4h8v8H3zM13 12h8v8h-8zM13 4h8v6h-8zM3 14h8v6H3z"/></symbol>
@@ -503,7 +541,7 @@ let LANG=(location.hash.match(/lang=(pl|en)/)||[])[1]||localStorage.lang||((navi
 const EN={
   'Poprz.':'Prev','Dalej':'Next','Wycisz':'Mute','Głośność':'Volume','cisza':'quiet','Mikrofon':'Microphone',
   'nic nie gra':'nothing playing','uruchamianie kamery…':'starting camera…',
-  'głośność':'volume','zmień kamerę':'switch camera','cel głośności':'volume target','mikrofon':'microphone','motyw':'theme','zmień układ':'switch layout',
+  'głośność':'volume','zmień kamerę':'switch camera','cel głośności':'volume target','mikrofon':'microphone','motyw':'theme','jasny':'light','ciemny':'dark','zmień układ':'switch layout',
   'wyciszony':'muted','brak dźwięku':'no sound',
   'Święta':'Holidays','Własny':'Custom',
   'Wybierz motyw':'Choose a theme','Dotknij, żeby zobaczyć na żywo. Zapisuje się od razu.':'Tap to preview. Saved right away.','Zostaję z tym':'Keep this one',
@@ -697,31 +735,56 @@ const vend=e=>{
 
 // ---- motywy ----
 const THEMES=[
-  {id:'brutal',name:'Brutal',sw:['#ffd43b','#ff6b9a','#43d17a','#111']},
-  {id:'aptivo',name:'Aptivo',sw:['#fdf3e3','#f26b50','#5cc89f','#2d2a2a']},
-  {id:'mono',name:'Mono',sw:['#f4f1ea','#111','#e6e1d5','#6b665b']},
-  {id:'zoo',name:'Zoo',sw:['#bfe3b4','#f08a3c','#7ccf7a','#5b3a29']},
-  {id:'pastel',name:'Pastel',sw:['#eef0fa','#f4a7b9','#9fe0cf','#b3b1f7']},
+  {id:'brutal',name:'Brutal',sw:['#ffd43b','#ff6b9a','#43d17a','#111'],dsw:['#1f1f29','#c2527a','#2f9d5c','#e9e4d4']},
+  {id:'aptivo',name:'Aptivo',sw:['#fdf3e3','#f26b50','#5cc89f','#2d2a2a'],dsw:['#231d19','#c2543e','#3f9a7a','#d9c9b4']},
+  {id:'mono',name:'Mono',sw:['#f4f1ea','#111','#e6e1d5','#6b665b'],dsw:['#0d0d0d','#f4f1ea','#2b2b2b','#9a968c']},
+  {id:'zoo',name:'Zoo',sw:['#bfe3b4','#f08a3c','#7ccf7a','#5b3a29'],dsw:['#1d2e22','#d27a30','#4f9e55','#c9a27c']},
+  {id:'pastel',name:'Pastel',sw:['#eef0fa','#f4a7b9','#9fe0cf','#b3b1f7'],dsw:['#1a1b2e','#c07a92','#5faa98','#7977c9']},
   {id:'night',name:'Night',sw:['#0b0d13','#4a4496','#1f7a5e','#dfe2ee']},
   {id:'swieta',name:'Święta',sw:['#1f5a3d','#d7263d','#f2c14e','#fffaf2']},
   {id:'wlasny',name:'Własny',sw:[]},
 ];
-function applyTheme(id){if(!THEMES.some(t=>t.id===id))id='brutal';document.documentElement.dataset.theme=id;customTheme();festive()}
+// motyw to `id` (jasny) albo `id_dark` (ciemny wariant); ten sam napis wędruje do okna na komputerze i do theme.txt
+const hasModes=id=>id!=='night'&&id!=='swieta';
+let THEME_ID='brutal';
+function applyTheme(full){
+  const dark=/_dark$/.test(full||''),id0=dark?full.slice(0,-5):full,id=THEMES.some(t=>t.id===id0)?id0:'brutal';
+  THEME_ID=id+(dark?'_dark':'');
+  const h=document.documentElement;h.dataset.theme=id;
+  if(dark&&hasModes(id))h.dataset.mode='dark';else delete h.dataset.mode;
+  customTheme();festive();
+}
+const themeBase=()=>document.documentElement.dataset.theme;
+const isDark=()=>/_dark$/.test(THEME_ID);
+// ciemny wariant motywu „Własny”: tło i karty przyciemnione z zachowaniem odcienia, tekst jasny, akcenty przygaszone (te same reguły co dark_custom w gui.rs)
+function toHsl(n){const r=((n>>16)&255)/255,g=((n>>8)&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;
+  if(mx===mn)return[0,0,l];const d=mx-mn,s=l>.5?d/(2-mx-mn):d/(mx+mn);
+  const h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;return[h*60,s,l]}
+function fromHsl(h,s,l){const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*Math.max(0,Math.min(255,l-a*Math.max(-1,Math.min(k-3,9-k,1)))))};
+  return(f(0)<<16)|(f(8)<<8)|f(4)}
+function darkCustom(c){
+  const [bh,bs,bl]=toHsl(c.bg),bgL=Math.min(bl,.12),[ch,cs,cl]=toHsl(c.card),[th,ts]=toHsl(c.text);
+  const acc=n=>{const [h,s,l]=toHsl(n);return fromHsl(h,s*.75,Math.min(.5,Math.max(.3,l)))};
+  return{bg:fromHsl(bh,Math.min(bs,.5),bgL),card:fromHsl(ch,Math.min(cs,.4),Math.max(Math.min(cl,.2),bgL+.06)),text:fromHsl(th,Math.min(ts,.25),.9),accent:acc(c.accent),accent2:acc(c.accent2)}}
 // motyw „Własny”: kilka kolorów wiodących z okna Deck, reszta wyliczona (kontrast tekstu, cienie, pola)
 const hex=n=>'#'+(n>>>0).toString(16).padStart(6,'0').slice(-6);
 const CUSTOM_VARS=['--txt','--line','--paper','--boxbg','--field','--bg','--pink','--play','--playfg','--orange','--blue','--dim','--onacc','--icfg','--fill-bad','--fill-warn',
   '--bw','--bw2','--shx','--shy','--sh','--sh2','--sh3','--shp','--sh4','--press','--press2','--rad','--rad2','--rad3','--rad4','--d1','--d2','--dop','--scrim','--green','--fill-ok'];
+function mixN(a,b,t){const ch=s=>Math.round(((a>>s)&255)+(((b>>s)&255)-((a>>s)&255))*t);return(ch(16)<<16)|(ch(8)<<8)|ch(0)}
 function onCol(n){const r=(n>>16)&255,g=(n>>8)&255,b=n&255;return .299*r+.587*g+.114*b>150?'#111':'#fff'}
 function customTheme(){
   const root=document.documentElement.style;
   if(document.documentElement.dataset.theme!=='wlasny'){CUSTOM_VARS.forEach(v=>root.removeProperty(v));return}
-  const c=cfg.custom||{bg:0x2b2d42,card:0xedf2f4,text:0x2b2d42,accent:0xef233c,accent2:0xf4a261},t=hex(c.text);
-  const v={'--txt':t,'--line':t,'--paper':hex(c.card),'--boxbg':hex(c.card),'--field':'#ffffff','--bg':hex(c.bg),
+  let c=cfg.custom||{bg:0x2b2d42,card:0xedf2f4,text:0x2b2d42,accent:0xef233c,accent2:0xf4a261};
+  const dk=isDark();if(dk)c=darkCustom(c);
+  const t=hex(c.text);
+  const v={'--txt':t,'--line':t,'--paper':hex(c.card),'--boxbg':hex(c.card),'--field':dk?hex(mixN(c.card,c.text,.12)):'#ffffff','--bg':hex(c.bg),
     '--pink':hex(c.accent),'--play':hex(c.accent),'--playfg':onCol(c.accent),'--orange':hex(c.accent2),'--blue':hex(c.accent2),'--dim':t+'aa',
     '--onacc':onCol(c.accent2),'--icfg':'#fff','--fill-bad':hex(c.accent),'--fill-warn':hex(c.accent2),'--green':'#43d17a','--fill-ok':'#43d17a',
-    '--bw':'2.5px','--bw2':'2px','--shx':'0px','--shy':'4px','--sh':`0 4px 0 ${t}`,'--sh2':`0 3px 0 ${t}`,'--sh3':`0 2px 0 ${t}`,'--shp':`0 1px 0 ${t}`,'--sh4':`0 6px 0 ${t}`,
+    '--bw':'2.5px','--bw2':'2px','--shx':'0px','--shy':'4px','--sh':`0 4px 0 ${dk?'#000':t}`,'--sh2':`0 3px 0 ${dk?'#000':t}`,'--sh3':`0 2px 0 ${dk?'#000':t}`,'--shp':`0 1px 0 ${dk?'#000':t}`,'--sh4':`0 6px 0 ${dk?'#000':t}`,
     '--press':'translate(0,3px)','--press2':'translate(0,2px)','--rad':'18px','--rad2':'14px','--rad3':'12px','--rad4':'22px',
     '--d1':'transparent','--d2':'transparent','--dop':'0','--scrim':'rgba(0,0,0,.5)'};
+  if(dk)v['--green']=v['--fill-ok']='#2f9d5c';
   for(const k in v)root.setProperty(k,v[k]);
 }
 // świąteczne dodatki ekranu: girlanda lampek u góry i padający śnieg (tylko w motywie Święta)
@@ -775,12 +838,28 @@ function garlandLoop(){
 }
 applyTheme((location.hash.match(/theme=(\w+)/)||[])[1]||localStorage.theme||'brutal');
 function saveTheme(id){localStorage.theme=id;fetch('/api/theme',{method:'POST',body:id}).catch(()=>{})}
-function pickTheme(id){applyTheme(id);saveTheme(id);document.querySelectorAll('.themes button').forEach(b=>b.classList.toggle('sel',b.dataset.id===id))}
+// wybór motywu zachowuje tryb (jasny/ciemny); tryb przełącza się osobno słońcem i księżycem
+function setThemeFull(id,dark){const f=id+(dark?'_dark':'');applyTheme(f);saveTheme(f);refreshPicker()}
+function pickTheme(id){setThemeFull(id,isDark())}
+function pickMode(dark){setThemeFull(themeBase(),dark)}
+function swatches(t,dark){
+  if(t.id==='wlasny'&&cfg&&cfg.custom){const c=dark?darkCustom(cfg.custom):cfg.custom;return[c.bg,c.accent,c.accent2,c.card].map(hex)}
+  return dark&&t.dsw?t.dsw:t.sw;
+}
+// słońce i księżyc (tylko dla motywów z wariantami; Night i Święta ich nie mają) oraz siatka motywów
+function refreshPicker(){
+  const m=document.getElementById('modes'),g=document.getElementById('themeGrid');if(!m||!g)return;
+  const cur=themeBase(),dk=isDark();
+  m.style.display=hasModes(cur)?'':'none';
+  m.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',(b.dataset.m==='dark')===dk));
+  g.innerHTML=THEMES.map(t=>`<button data-id="${t.id}" class="${t.id===cur?'sel':''}" onclick="pickTheme('${t.id}')"><span class="sw">${swatches(t,dk).map(c=>`<i style="background:${c}"></i>`).join('')}</span>${T(t.name)}</button>`).join('');
+}
 $('#themeBtn').onclick=()=>{
-  const cur=document.documentElement.dataset.theme;
   overlay(`<h3>${T('Wybierz motyw')}</h3><p>${T('Dotknij, żeby zobaczyć na żywo. Zapisuje się od razu.')}</p>
-    <div class="themes">${THEMES.map(t=>`<button data-id="${t.id}" class="${t.id===cur?'sel':''}" onclick="pickTheme('${t.id}')"><span class="sw">${(t.id==='wlasny'&&cfg&&cfg.custom?[cfg.custom.bg,cfg.custom.accent,cfg.custom.accent2,cfg.custom.card].map(hex):t.sw).map(c=>`<i style="background:${c}"></i>`).join('')}</span>${T(t.name)}</button>`).join('')}</div>
+    <div class="modes" id="modes"><button data-m="light" aria-label="${T('jasny')}" onclick="pickMode(false)"><svg><use href="#i-sun"/></svg></button><button data-m="dark" aria-label="${T('ciemny')}" onclick="pickMode(true)"><svg><use href="#i-moon"/></svg></button></div>
+    <div class="themes" id="themeGrid"></div>
     <div class="row"><button class="go" onclick="closeOv()">${T('Zostaję z tym')}</button></div>`);
+  refreshPicker();
 };
 
 // ---- układ ----
@@ -794,7 +873,7 @@ function applyCfg(c){
   if(c.lang&&localStorage.lang!==c.lang)localStorage.lang=c.lang;
   cfg=c;if(c.cam)camCfg=c.cam;
   // motyw wybrany w oknie na komputerze
-  if(c.theme&&c.theme!==document.documentElement.dataset.theme){applyTheme(c.theme);localStorage.theme=c.theme}
+  if(c.theme&&c.theme!==THEME_ID){applyTheme(c.theme);localStorage.theme=c.theme;refreshPicker()}
   else if(c.custom)customTheme();   // zmienione kolory motywu „Własny”
   // marginesy: własne z okna Deck (osobno lewy, prawy, górny, dolny) albo automatyczne (bezpieczny obszar iPhone'a)
   if(c.margin_auto===false&&Array.isArray(c.margins)){
@@ -810,7 +889,7 @@ function applyCfg(c){
   const g=$('#gif');
   g.querySelector('.gimg').classList.toggle('bare',!w.image_frame);   // bez karty: obraz (np. GIF z wyciętym tłem) leży wprost na tle
   if(c.image_ver>0){const im=g.querySelector('img'),u='/api/image?v='+c.image_ver;if(!im.src.endsWith(u))im.src=u;im.style.objectFit=w.image_fit}
-  const j=JSON.stringify({...c,theme:document.documentElement.dataset.theme});
+  const j=JSON.stringify({...c,theme:THEME_ID});
   if(j!==cfgSeen){cfgSeen=j;layout()}
 }
 // rozmieszcza bloki na siatce 6×4 i dobiera ich kształt do proporcji (np. powiadomienia w wąskim bloku = kolumna wierszy)

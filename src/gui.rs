@@ -161,7 +161,165 @@ fn on_color(c: u32) -> u32 {
     if l > 150.0 { 0x111111 } else { 0xffffff }
 }
 
+/// RGB 0xRRGGBB -> (odcień 0..360, nasycenie 0..1, jasność 0..1).
+fn to_hsl(c: u32) -> (f32, f32, f32) {
+    let (r, g, b) = (((c >> 16) & 0xff) as f32 / 255.0, ((c >> 8) & 0xff) as f32 / 255.0, (c & 0xff) as f32 / 255.0);
+    let (mx, mn) = (r.max(g).max(b), r.min(g).min(b));
+    let l = (mx + mn) / 2.0;
+    if mx == mn {
+        return (0.0, 0.0, l);
+    }
+    let d = mx - mn;
+    let s = if l > 0.5 { d / (2.0 - mx - mn) } else { d / (mx + mn) };
+    let h = if mx == r { (g - b) / d + if g < b { 6.0 } else { 0.0 } } else if mx == g { (b - r) / d + 2.0 } else { (r - g) / d + 4.0 };
+    (h * 60.0, s, l)
+}
+
+fn from_hsl(h: f32, s: f32, l: f32) -> u32 {
+    let a = s * l.min(1.0 - l);
+    let f = |n: f32| {
+        let k = (n + h / 30.0) % 12.0;
+        let v = l - a * (k - 3.0).min(9.0 - k).clamp(-1.0, 1.0);
+        ((v * 255.0).round().clamp(0.0, 255.0)) as u32
+    };
+    (f(0.0) << 16) | (f(8.0) << 8) | f(4.0)
+}
+
+/// Ciemny wariant kolorów motywu „Własny” (te same reguły co `darkCustom` w ui.html):
+/// tło i karty przyciemnione z zachowaniem odcienia, tekst jasny, akcenty przygaszone.
+pub fn dark_custom(c: &crate::settings::CustomTheme) -> crate::settings::CustomTheme {
+    let (bh, bs, bl) = to_hsl(c.bg);
+    let bg_l = bl.min(0.12);
+    let (ch, cs, cl) = to_hsl(c.card);
+    let card_l = cl.min(0.2).max(bg_l + 0.06);
+    let (th, ts, _) = to_hsl(c.text);
+    let acc = |col: u32| {
+        let (h, s, l) = to_hsl(col);
+        from_hsl(h, s * 0.75, l.clamp(0.3, 0.5))
+    };
+    crate::settings::CustomTheme {
+        bg: from_hsl(bh, bs.min(0.5), bg_l),
+        card: from_hsl(ch, cs.min(0.4), card_l),
+        text: from_hsl(th, ts.min(0.25), 0.9),
+        accent: acc(c.accent),
+        accent2: acc(c.accent2),
+    }
+}
+
 fn palette(theme: &str) -> Pal {
+    let (base, dark) = crate::status::split_theme(theme);
+    if dark && crate::status::has_modes(base) {
+        return palette_dark(base);
+    }
+    palette_light(base)
+}
+
+fn palette_dark(base: &str) -> Pal {
+    match base {
+        "aptivo" => Pal {
+            bg: 0x231d19,
+            card: 0x2f2723,
+            line: 0xd9c9b4,
+            txt: 0xf3e9dc,
+            dim: 0xa39587,
+            accent: 0xc2543e,
+            accent_txt: 0xffffff,
+            ok: 0x3f9a7a,
+            warn: 0xc98a22,
+            off: 0x4d423b,
+            shadow: (0, 4),
+            shadow_col: 0x0f0b09,
+            bw: 2,
+            rad: 22,
+        },
+        "mono" => Pal {
+            bg: 0x0d0d0d,
+            card: 0x161616,
+            line: 0xf4f1ea,
+            txt: 0xf4f1ea,
+            dim: 0x9a968c,
+            accent: 0xf4f1ea,
+            accent_txt: 0x111111,
+            ok: 0xf4f1ea,
+            warn: 0x8a857a,
+            off: 0x3a3a3a,
+            shadow: (0, 0),
+            shadow_col: 0x000000,
+            bw: 2,
+            rad: 22,
+        },
+        "zoo" => Pal {
+            bg: 0x1d2e22,
+            card: 0x2b2a22,
+            line: 0xc9a27c,
+            txt: 0xf1e6d0,
+            dim: 0xb09a85,
+            accent: 0xd27a30,
+            accent_txt: 0xffffff,
+            ok: 0x4f9e55,
+            warn: 0xc99a35,
+            off: 0x4a4538,
+            shadow: (0, 5),
+            shadow_col: 0x0c140e,
+            bw: 3,
+            rad: 24,
+        },
+        "pastel" => Pal {
+            bg: 0x1a1b2e,
+            card: 0x252740,
+            line: 0x343760,
+            txt: 0xe6e4f7,
+            dim: 0x9a99bb,
+            accent: 0xc07a92,
+            accent_txt: 0xffffff,
+            ok: 0x5faa98,
+            warn: 0xc29270,
+            off: 0x3a3d5c,
+            shadow: (0, 4),
+            shadow_col: 0x0c0d18,
+            bw: 0,
+            rad: 24,
+        },
+        "wlasny" => {
+            let c = dark_custom(&crate::settings::get().custom);
+            Pal {
+                bg: c.bg,
+                card: c.card,
+                line: c.text,
+                txt: c.text,
+                dim: mix_rgb(c.text, c.card, 0.45),
+                accent: c.accent,
+                accent_txt: on_color(c.accent),
+                ok: 0x2f9d5c,
+                warn: c.accent2,
+                off: mix_rgb(c.card, c.text, 0.3),
+                shadow: (0, 4),
+                shadow_col: 0x000000,
+                bw: 2,
+                rad: 18,
+            }
+        }
+        _ => Pal {
+            // brutal
+            bg: 0x1f1f29,
+            card: 0x2c2c38,
+            line: 0xe9e4d4,
+            txt: 0xf3eee0,
+            dim: 0x9a96a8,
+            accent: 0xc2527a,
+            accent_txt: 0xffffff,
+            ok: 0x2f9d5c,
+            warn: 0xc9772e,
+            off: 0x4a4a58,
+            shadow: (4, 4),
+            shadow_col: 0x000000,
+            bw: 3,
+            rad: 16,
+        },
+    }
+}
+
+fn palette_light(theme: &str) -> Pal {
     if theme == "wlasny" {
         let c = crate::settings::get().custom;
         return Pal {
@@ -867,7 +1025,8 @@ unsafe fn run_post(hwnd: HWND, post: view::Post) {
                         3 => s.custom.accent = val,
                         _ => s.custom.accent2 = val,
                     });
-                    crate::set_theme("wlasny");
+                    let dark = crate::status::split_theme(&ST.theme.lock().unwrap().clone()).1;
+                    crate::set_theme(&crate::status::join_theme("wlasny", dark));
                 }
             }
             view::Post::DelGif(path) => {

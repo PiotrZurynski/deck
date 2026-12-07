@@ -65,6 +65,8 @@ pub enum Act {
     BlockAdd(u8),
     MarginAuto,
     Theme(u8),
+    /// Tryb jasny (false, słońce) albo ciemny (true, księżyc) dla bieżącego motywu.
+    Mode(bool),
     Wrap(u8),
     Deco(u8),
     LightFx(u8),
@@ -542,7 +544,8 @@ unsafe fn draw_left(hdc: HDC, s: f32, p: &Pal, f: &Fonts, st: &mut St, v: &View)
 
         // motyw (ten sam na telefonie i w oknie): kółko w kolorach motywu, wybrany ma obwódkę
         let ty = y + 60;
-        let custom_on = v.theme == "wlasny";
+        let (cur_base, cur_dark) = crate::status::split_theme(&v.theme);
+        let custom_on = cur_base == "wlasny";
         // kółka w rzędach po 5 (8 motywów = 2 rzędy); karta rośnie w dół o dodatkowy rząd
         const PER_ROW: usize = 5;
         const ROW_H: i32 = 50;
@@ -550,14 +553,28 @@ unsafe fn draw_left(hdc: HDC, s: f32, p: &Pal, f: &Fonts, st: &mut St, v: &View)
         let extra = (rows - 1) * ROW_H;
         card(hdc, s, &p, (20, ty, 340, ty + extra + if custom_on { 142 } else { 92 }));
         text(hdc, f.small, p.dim, tr!("MOTYW", "THEME"), (px(38, s), px(ty + 10, s), px(320, s), px(ty + 28, s)), DT_LEFT | DT_VCENTER);
+        if crate::status::has_modes(cur_base) {
+            // tryb jasny / ciemny: słońce i księżyc w prawym górnym rogu karty (Night i Święta nie mają wariantów)
+            for (k, dark) in [false, true].into_iter().enumerate() {
+                let a = Act::Mode(dark);
+                let (cx, cy) = (px(262 + k as i32 * 40, s), px(ty + 19, s));
+                let on = cur_dark == dark;
+                let r = px(14, s) + st.ease(format!("{a:?}"), if st.is_hover(a) { 2.0 } else { 0.0 }).round() as i32;
+                let fill = if on { p.accent } else { p.card };
+                let ink = if on { p.accent_txt } else { p.txt };
+                dot(hdc, cx, cy, r, fill, p.line, px(2, s).max(1));
+                mode_icon(hdc, cx, cy, r, dark, fill, ink);
+                st.hits.push(Hit { r: (cx - px(18, s), cy - px(18, s), cx + px(18, s), cy + px(18, s)), a });
+            }
+        }
         for (i, t) in crate::status::THEMES.iter().enumerate() {
             let a = Act::Theme(i as u8);
-            let tp = palette(t);
+            let tp = palette(&crate::status::join_theme(t, cur_dark));
             let cx = 52 + (i % PER_ROW) as i32 * 64;
             let cy = ty + 58 + (i / PER_ROW) as i32 * ROW_H;
             let grow = st.ease(format!("{a:?}"), if st.is_hover(a) { 3.0 } else { 0.0 });
             let r = 15 + grow.round() as i32;
-            if v.theme == *t {
+            if cur_base == *t {
                 dot(hdc, px(cx, s), px(cy, s), px(r + 6, s), p.accent, p.line, px(1, s).max(1));
             }
             dot(hdc, px(cx, s), px(cy, s), px(r, s), tp.bg, tp.line, px(2, s));
@@ -582,6 +599,25 @@ unsafe fn draw_left(hdc: HDC, s: f32, p: &Pal, f: &Fonts, st: &mut St, v: &View)
             }
         }
 
+    }
+}
+
+/// Ikona słońca (kółko z promieniami) albo księżyca (sierp) w okrągłym przycisku; `fill` to kolor tła przycisku (sierp jest wycięty nim).
+unsafe fn mode_icon(hdc: HDC, cx: i32, cy: i32, r: i32, dark: bool, fill: u32, ink: u32) {
+    unsafe {
+        let rf = r as f32;
+        if dark {
+            dot(hdc, cx, cy, (rf * 0.5).round() as i32, ink, ink, 0);
+            dot(hdc, cx + (rf * 0.26).round() as i32, cy - (rf * 0.2).round() as i32, (rf * 0.42).round() as i32, fill, fill, 0);
+        } else {
+            dot(hdc, cx, cy, (rf * 0.3).round() as i32, ink, ink, 0);
+            let (x, y) = (cx as f32, cy as f32);
+            for k in 0..8 {
+                let a = k as f32 * std::f32::consts::FRAC_PI_4;
+                let (c, s) = (a.cos(), a.sin());
+                aa_line(hdc, (x + c * rf * 0.5, y + s * rf * 0.5), (x + c * rf * 0.72, y + s * rf * 0.72), ink, (rf * 0.14).max(1.5));
+            }
+        }
     }
 }
 
@@ -650,7 +686,7 @@ unsafe fn tab_camera(hdc: HDC, s: f32, p: &Pal, f: &Fonts, st: &mut St, v: &View
         let items: Vec<(&str, bool, Act)> = [("15", 15u8), ("24", 24), ("30", 30), ("60", 60)].iter().map(|(l, x)| (*l, c.fps == *x, Act::Fps(*x))).collect();
         seg(hdc, s, p, f, st, "fps", cx2, yr[1], cw2, &items);
         // ozdoby kamery tylko w motywie świątecznym
-        if v.theme == "swieta" {
+        if crate::status::split_theme(&v.theme).0 == "swieta" {
             text(hdc, f.lab, p.txt, tr!("Ozdoby", "Decorations"), (px(lx, s), px(yr[2] + 34, s), px(cx, s), px(yr[2] + 62, s)), DT_LEFT | DT_VCENTER);
             let dm = c.deco.as_str();
             let items = [(tr!("Brak", "None"), dm == "none", Act::Deco(0)), (tr!("Lampki", "Lights"), dm == "lights", Act::Deco(1)), (tr!("Lampki + śnieg", "Lights + snow"), dm == "snow", Act::Deco(2))];
@@ -1343,8 +1379,13 @@ pub fn down(st: &mut St, x: i32, y: i32) -> Post {
         }),
         Act::Theme(i) => {
             if let Some(t) = crate::status::THEMES.get(i as usize) {
-                crate::set_theme(t);
+                let dark = crate::status::split_theme(&ST.theme.lock().unwrap().clone()).1; // wybór motywu zachowuje tryb
+                crate::set_theme(&crate::status::join_theme(t, dark));
             }
+        }
+        Act::Mode(dark) => {
+            let cur = ST.theme.lock().unwrap().clone();
+            crate::set_theme(&crate::status::join_theme(crate::status::split_theme(&cur).0, dark));
         }
         Act::Deco(i) => settings::update(|s| {
             s.cam.deco = ["none", "lights", "snow"][i as usize].into();

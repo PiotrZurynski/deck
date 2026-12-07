@@ -37,6 +37,31 @@ pub struct Status {
 
 pub const THEMES: [&str; 8] = ["brutal", "aptivo", "mono", "zoo", "pastel", "night", "swieta", "wlasny"];
 
+/// Motyw jest zapisany jako `id` (jasny) albo `id_dark` (ciemny wariant); ten sam napis idzie do telefonu, okna i theme.txt.
+const DARK_SUFFIX: &str = "_dark";
+
+/// Rozdziela zapis motywu na id i flagę ciemnego trybu.
+pub fn split_theme(t: &str) -> (&str, bool) {
+    match t.strip_suffix(DARK_SUFFIX) {
+        Some(base) => (base, true),
+        None => (t, false),
+    }
+}
+
+/// Składa zapis motywu z id i trybu.
+pub fn join_theme(base: &str, dark: bool) -> String {
+    if dark { format!("{base}{DARK_SUFFIX}") } else { base.to_string() }
+}
+
+pub fn valid_theme(t: &str) -> bool {
+    THEMES.contains(&split_theme(t).0)
+}
+
+/// Czy motyw ma jasny i ciemny wariant (Night jest zawsze ciemny, Święta zawsze świąteczne).
+pub fn has_modes(base: &str) -> bool {
+    !matches!(base, "night" | "swieta")
+}
+
 pub static ST: LazyLock<Status> = LazyLock::new(|| Status {
     code: Mutex::new(String::new()),
     addr: Mutex::new(String::new()),
@@ -53,7 +78,7 @@ pub static ST: LazyLock<Status> = LazyLock::new(|| Status {
         std::fs::read_to_string(data_path("theme.txt"))
             .ok()
             .map(|s| s.trim().to_string())
-            .filter(|s| THEMES.contains(&s.as_str()))
+            .filter(|s| valid_theme(s))
             .unwrap_or_else(|| "brutal".to_string()),
     ),
 });
@@ -263,5 +288,20 @@ pub fn say(msg: &str) {
     }
     if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(&path) {
         let _ = writeln!(f, "[{}] {msg}", now_secs() % 86400);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn theme_mode_roundtrip() {
+        assert_eq!(split_theme("brutal"), ("brutal", false));
+        assert_eq!(split_theme("zoo_dark"), ("zoo", true));
+        assert_eq!(join_theme("pastel", true), "pastel_dark");
+        assert_eq!(join_theme("pastel", false), "pastel");
+        assert!(valid_theme("night_dark") && valid_theme("wlasny") && !valid_theme("nope_dark") && !valid_theme(""));
+        assert!(has_modes("brutal") && has_modes("wlasny") && !has_modes("night") && !has_modes("swieta"));
     }
 }

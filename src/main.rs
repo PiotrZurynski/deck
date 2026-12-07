@@ -724,9 +724,10 @@ async fn theme_get() -> String {
 
 /// Ustawia motyw (z telefonu albo z okna na komputerze); obie strony się synchronizują. Zapis w theme.txt.
 pub fn set_theme(t: &str) -> bool {
-    if !status::THEMES.contains(&t) {
+    if !status::valid_theme(t) {
         return false;
     }
+    let base = status::split_theme(t).0; // tryb jasny/ciemny nie zmienia ozdób: liczy się sam motyw
     let changed = {
         let mut cur = ST.theme.lock().unwrap();
         let ch = *cur != t;
@@ -739,10 +740,10 @@ pub fn set_theme(t: &str) -> bool {
     if changed {
         // motyw Święta zawiesza lampki u góry obrazu kamery; inny motyw zdejmuje je, jeśli włączył je motyw
         settings::update(|s| {
-            if t == "swieta" && s.cam.deco == "none" {
+            if base == "swieta" && s.cam.deco == "none" {
                 s.cam.deco = "lights".into();
                 s.cam.deco_auto = true;
-            } else if t != "swieta" && s.cam.deco_auto {
+            } else if base != "swieta" && s.cam.deco_auto {
                 s.cam.deco = "none".into();
                 s.cam.deco_auto = false;
             }
