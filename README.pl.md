@@ -39,7 +39,7 @@ Wszystko zostaje w Twojej sieci lokalnej: bez konta, bez chmury, bez telemetrii.
 - **CPU / GPU / RAM**: użycie i temperatury.
 - **Kafelki powiadomień**: mikrofon, Discord i „Claude Code skończył”.
 - **Kamera telefonu jako wirtualna kamerka**: „Deck Virtual Camera” widać w Discordzie, Teams, Zoomie, OBS… (OBS nie jest potrzebny).
-- **Osiem motywów**, edytor **układu** przeciągnij-i-upuść oraz własny **GIF lub obraz** na ekranie telefonu.
+- **Osiem motywów** (większość w trybie jasnym i ciemnym, plus suwak jasności), edytor **układu** przeciągnij-i-upuść oraz własny **GIF lub obraz** na ekranie telefonu.
 - **Dwa języki**, polski i angielski.
 
 ## Czego potrzebujesz
@@ -162,7 +162,7 @@ Którymi aplikacjami steruje przycisk głośności, ustawia się w konfiguracji 
 
 ## Motywy
 
-Deck ma **osiem motywów**. Zmieniają kolory i charakter strony na telefonie oraz okna na komputerze.
+Deck ma **osiem motywów** (sześć z nich w wersji jasnej i ciemnej, patrz [Tryb jasny i ciemny](#tryb-jasny-i-ciemny)). Zmieniają kolory i charakter strony na telefonie oraz okna na komputerze.
 Wybierzesz je **kolorowymi kółkami** w oknie Decka (lewa kolumna, *Motyw*) albo **przyciskiem palety** na telefonie. Oba miejsca są zsynchronizowane.
 
 <table>
@@ -183,6 +183,20 @@ Wybierzesz je **kolorowymi kółkami** w oknie Decka (lewa kolumna, *Motyw*) alb
 <td align="center"><img src="docs/img/pl/theme-custom.png" width="420"><br><b>Własny</b><br><sub>Twoje kolory: ostatnie kółko (z plusem).</sub></td>
 </tr>
 </table>
+
+### Tryb jasny i ciemny
+
+Sześć motywów (**Brutal, Aptivo, Mono, Zoo, Pastel i Własny**) ma wersję **jasną** i **ciemną**. Przełączasz je przyciskami **słońca** (jasny) i **księżyca** (ciemny) obok napisu *Motyw* w oknie Decka albo na górze wyboru motywu na telefonie. Wybór jest zapamiętany i wspólny dla telefonu i okna na komputerze, a zmiana motywu zachowuje tryb. **Night** jest zawsze ciemny, a **Święta** zostają świąteczne, więc nie mają przełącznika.
+
+<p align="center"><img src="docs/img/pl/dark-themes.png" alt="Sześć ciemnych wersji motywów" width="720"></p>
+
+W motywie **Własny** ciemną wersję Deck liczy z Twoich kolorów (tło i karty przyciemnione, tekst rozjaśniony, akcenty przygaszone), więc nie musisz wybierać drugiego zestawu.
+
+### Jasność
+
+Pod motywami jest suwak **Jasność** (od 30 do 100%), w oknie Decka i w wyborze motywu na telefonie. Przyciemnia cały program, stronę na telefonie i okno, na wieczór albo do ciemnego pokoju. Jest zapisywany i wspólny dla telefonu i komputera. Przyda się, gdy nawet tryb ciemny jest za jasny.
+
+<p align="center"><img src="docs/img/pl/theme-picker.png" alt="Wybór motywu na telefonie z przyciskami słońca i księżyca oraz suwakiem jasności" width="520"></p>
 
 **Motyw własny.** Kliknij ostatnie kółko (z **+**). Pojawi się karta z pięcioma próbkami kolorów: **Tło, Karty, Tekst, Akcent, Akcent 2**.
 Kliknij próbkę, żeby otworzyć wybór koloru. Resztę palety (czytelne kolory tekstu itd.) Deck wylicza sam.
@@ -360,6 +374,11 @@ Przed wklejeniem usuń z dziennika wszystko, co prywatne.
 - **Odinstalowanie:** *Ustawienia → Aplikacje → Zainstalowane aplikacje → Deck → Odinstaluj*. Zapyta, czy usunąć też Twoje ustawienia (domyślnie nie). Usuwa regułę zapory, kamerę wirtualną i program pomocniczy.
 
 ## Co nowego
+
+**0.1.2**
+- **Tryb jasny i ciemny** dla motywów Brutal, Aptivo, Mono, Zoo, Pastel i Własny: przyciski **słońca** i **księżyca** obok kółek motywów w oknie Decka i na górze wyboru motywu na telefonie (patrz [Tryb jasny i ciemny](#tryb-jasny-i-ciemny)).
+- Suwak **Jasność** pod motywami przyciemnia cały program (od 30 do 100%), na telefonie i w oknie na komputerze.
+- Wybór motywu na telefonie trzymanym poziomo jest bardziej zwarty, więc wszystko mieści się na małym ekranie.
 
 **0.1.1**
 - Nowy motyw **Night**: ciemny granat ze stonowanymi przyciskami, nie męczy oczu wieczorem. Działa na stronie na telefonie i w oknie na komputerze (patrz [Motywy](#motywy)).

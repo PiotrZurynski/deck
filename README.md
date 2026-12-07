@@ -38,7 +38,7 @@ Put the phone in a holder next to your keyboard and you get media keys, volume, 
 - **CPU / GPU / RAM** usage and temperatures.
 - **Notification tiles** for the microphone, Discord and "Claude Code finished".
 - **Your phone's camera as a virtual webcam**: "Deck Virtual Camera" shows up in Discord, Teams, Zoom, OBS… (OBS is not required).
-- **Eight themes**, a drag-and-drop **layout editor**, and your own **GIF or image** on the phone screen.
+- **Eight themes** (most with a light and a dark mode, plus a brightness slider), a drag-and-drop **layout editor**, and your own **GIF or image** on the phone screen.
 - **Two languages**, English and Polish.
 
 ## What you need
@@ -159,7 +159,7 @@ Which apps the volume button controls is set in the config (`volume_apps`, see [
 
 ## Themes
 
-Deck has **eight themes**. They change the colors and the character of both the phone page and the PC window.
+Deck has **eight themes** (six of them with a light and a dark version, see [Light and dark mode](#light-and-dark-mode)). They change the colors and the character of both the phone page and the PC window.
 Pick one with the **colored dots** in the Deck window (left column, *Theme*) or with the **palette button** on the phone. Both stay in sync.
 
 <table>
@@ -180,6 +180,20 @@ Pick one with the **colored dots** in the Deck window (left column, *Theme*) or 
 <td align="center"><img src="docs/img/en/theme-custom.png" width="420"><br><b>Custom</b><br><sub>Your own colors: the last dot (with a +).</sub></td>
 </tr>
 </table>
+
+### Light and dark mode
+
+Six themes (**Brutal, Aptivo, Mono, Zoo, Pastel, Custom**) come in a **light** and a **dark** version. Switch with the **sun** (light) and **moon** (dark) buttons next to the *Theme* label in the Deck window, or at the top of the theme picker on the phone. Your choice is remembered and shared between the phone and the PC window, and picking another theme keeps the mode. **Night** is always dark and **Holiday** stays festive, so they have no switch.
+
+<p align="center"><img src="docs/img/en/dark-themes.png" alt="The six dark versions of the themes" width="720"></p>
+
+For **Custom**, the dark version is calculated from your own colors (backgrounds and cards darkened, text lightened, accents softened), so you do not have to pick a second set.
+
+### Brightness
+
+Under the themes there is a **Brightness** slider (30 to 100%), in the Deck window and in the theme picker on the phone. It dims the whole program, the phone page and the window, for the evening or a dark room. It is saved and shared between the phone and the PC. Use it when even the dark mode is too bright.
+
+<p align="center"><img src="docs/img/en/theme-picker.png" alt="The theme picker on the phone with the sun and moon buttons and the brightness slider" width="520"></p>
 
 **Custom theme.** Click the last dot (with a **+**). A card with five color swatches appears: **Background, Cards, Text, Accent, Accent 2**.
 Click a swatch to open the color picker. The rest of the palette (readable text colors and so on) is calculated for you.
@@ -357,6 +371,11 @@ Please remove anything private from the log first.
 - **Uninstall:** *Settings → Apps → Installed apps → Deck → Uninstall*. It asks whether to also delete your settings (off by default). It removes the firewall rule, the virtual camera and the helper.
 
 ## What's new
+
+**0.1.2**
+- **Light and dark mode** for Brutal, Aptivo, Mono, Zoo, Pastel and Custom: a **sun** and a **moon** button next to the theme dots in the Deck window and at the top of the theme picker on the phone (see [Light and dark mode](#light-and-dark-mode)).
+- A **Brightness** slider under the themes dims the whole program (30 to 100%), on the phone and in the PC window.
+- The theme picker on a phone held sideways is more compact, so everything fits on a small screen.
 
 **0.1.1**
 - New **Night** theme: dark navy with muted buttons, easy on the eyes in the evening. It works on the phone page and in the PC window (see [Themes](#themes)).
