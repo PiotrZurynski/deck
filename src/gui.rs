@@ -206,7 +206,20 @@ pub fn dark_custom(c: &crate::settings::CustomTheme) -> crate::settings::CustomT
     }
 }
 
+/// Paleta okna z uwzględnieniem jasności programu (suwak pod motywami): kolory mieszane z czernią.
 fn palette(theme: &str) -> Pal {
+    let mut p = palette_raw(theme);
+    let b = crate::settings::brightness();
+    if b < 100 {
+        let t = 1.0 - b as f32 / 100.0;
+        let d = |c: u32| mix_rgb(c, 0x000000, t);
+        p = Pal { bg: d(p.bg), card: d(p.card), line: d(p.line), txt: d(p.txt), dim: d(p.dim), accent: d(p.accent), accent_txt: d(p.accent_txt), ok: d(p.ok), warn: d(p.warn), off: d(p.off), shadow_col: d(p.shadow_col), ..p };
+    }
+    p
+}
+
+/// Paleta motywu bez przyciemnienia (próbki kółek w wyborze motywu pokazują prawdziwe kolory).
+fn palette_raw(theme: &str) -> Pal {
     let (base, dark) = crate::status::split_theme(theme);
     if dark && crate::status::has_modes(base) {
         return palette_dark(base);

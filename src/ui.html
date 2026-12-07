@@ -339,6 +339,12 @@ button.k.vpad.drag .chev{opacity:.9}
 .themes .sw{display:flex;justify-content:center}.themes .sw i{width:14px;height:14px;border-radius:50%;margin-left:-5px;border:1.5px solid rgba(0,0,0,.35)}
 .themes .sw i:first-child{margin-left:0}
 /* słońce / księżyc nad siatką motywów */
+@media (max-height:440px){.box .hint{display:none}.box{gap:8px;padding:14px 18px}.box h3{margin:0}.modes{margin-bottom:4px}.bright{margin-top:6px}.themes button{padding:6px 2px}.themes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.box{max-height:calc(100vh - 12px);overflow-y:auto}
+#dim{position:fixed;inset:0;z-index:99999;background:#000;opacity:0;pointer-events:none}
+.bright{display:flex;align-items:center;gap:10px;margin:12px 4px 2px;font-size:13px}
+.bright input{flex:1;min-width:0;accent-color:var(--play);height:28px}
+.bright b{min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
 .modes{display:flex;justify-content:center;gap:10px;margin:0 0 10px}
 .modes button{all:unset;cursor:pointer;box-sizing:border-box;width:56px;height:38px;display:flex;align-items:center;justify-content:center;background:var(--field);
   border:var(--bw2) solid var(--line);border-radius:var(--rad3);box-shadow:var(--sh3);transition:transform .05s}
@@ -462,6 +468,7 @@ body.cam .tile .tx{display:none}
 </style>
 </head>
 <body class="plain">
+<div id="dim"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5.5v13a1 1 0 0 1-1.6.8l-9-6.5a1 1 0 0 1 0-1.6l9-6.5A1 1 0 0 1 20 5.5z"/></symbol>
   <symbol id="i-next" viewBox="0 0 24 24"><path d="M15.5 5H18v14h-2.5zM4 5.5v13a1 1 0 0 0 1.6.8l9-6.5a1 1 0 0 0 0-1.6l-9-6.5A1 1 0 0 0 4 5.5z"/></symbol>
@@ -541,7 +548,7 @@ let LANG=(location.hash.match(/lang=(pl|en)/)||[])[1]||localStorage.lang||((navi
 const EN={
   'Poprz.':'Prev','Dalej':'Next','Wycisz':'Mute','Głośność':'Volume','cisza':'quiet','Mikrofon':'Microphone',
   'nic nie gra':'nothing playing','uruchamianie kamery…':'starting camera…',
-  'głośność':'volume','zmień kamerę':'switch camera','cel głośności':'volume target','mikrofon':'microphone','motyw':'theme','jasny':'light','ciemny':'dark','zmień układ':'switch layout',
+  'głośność':'volume','zmień kamerę':'switch camera','cel głośności':'volume target','mikrofon':'microphone','motyw':'theme','Jasność':'Brightness','jasny':'light','ciemny':'dark','zmień układ':'switch layout',
   'wyciszony':'muted','brak dźwięku':'no sound',
   'Święta':'Holidays','Własny':'Custom',
   'Wybierz motyw':'Choose a theme','Dotknij, żeby zobaczyć na żywo. Zapisuje się od razu.':'Tap to preview. Saved right away.','Zostaję z tym':'Keep this one',
@@ -754,6 +761,9 @@ function applyTheme(full){
   if(dark&&hasModes(id))h.dataset.mode='dark';else delete h.dataset.mode;
   customTheme();festive();
 }
+// jasność programu: czarna nakładka na całym ekranie (30..100%); wartość trzyma serwer, okno na komputerze przyciemnia swoje kolory tak samo
+function setDim(b){b=Math.max(30,Math.min(100,Math.round(b)||100));$('#dim').style.opacity=((100-b)/100).toFixed(2)}
+function saveBrightness(b){fetch('/api/brightness',{method:'POST',body:String(Math.round(b))}).catch(()=>{})}
 const themeBase=()=>document.documentElement.dataset.theme;
 const isDark=()=>/_dark$/.test(THEME_ID);
 // ciemny wariant motywu „Własny”: tło i karty przyciemnione z zachowaniem odcienia, tekst jasny, akcenty przygaszone (te same reguły co dark_custom w gui.rs)
@@ -855,9 +865,10 @@ function refreshPicker(){
   g.innerHTML=THEMES.map(t=>`<button data-id="${t.id}" class="${t.id===cur?'sel':''}" onclick="pickTheme('${t.id}')"><span class="sw">${swatches(t,dk).map(c=>`<i style="background:${c}"></i>`).join('')}</span>${T(t.name)}</button>`).join('');
 }
 $('#themeBtn').onclick=()=>{
-  overlay(`<h3>${T('Wybierz motyw')}</h3><p>${T('Dotknij, żeby zobaczyć na żywo. Zapisuje się od razu.')}</p>
+  overlay(`<h3>${T('Wybierz motyw')}</h3><p class="hint">${T('Dotknij, żeby zobaczyć na żywo. Zapisuje się od razu.')}</p>
     <div class="modes" id="modes"><button data-m="light" aria-label="${T('jasny')}" onclick="pickMode(false)"><svg><use href="#i-sun"/></svg></button><button data-m="dark" aria-label="${T('ciemny')}" onclick="pickMode(true)"><svg><use href="#i-moon"/></svg></button></div>
     <div class="themes" id="themeGrid"></div>
+    <div class="bright"><span>${T('Jasność')}</span><input type="range" id="brt" min="30" max="100" step="1" value="${cfg&&cfg.brightness||100}" oninput="setDim(+this.value);$('#brtv').textContent=this.value+'%'" onchange="saveBrightness(+this.value)"><b id="brtv">${cfg&&cfg.brightness||100}%</b></div>
     <div class="row"><button class="go" onclick="closeOv()">${T('Zostaję z tym')}</button></div>`);
   refreshPicker();
 };
@@ -872,6 +883,7 @@ function applyCfg(c){
   if(c.lang&&c.lang!==LANG&&!/lang=/.test(location.hash)){localStorage.lang=c.lang;location.reload();return}   // język wybrany w oknie na komputerze
   if(c.lang&&localStorage.lang!==c.lang)localStorage.lang=c.lang;
   cfg=c;if(c.cam)camCfg=c.cam;
+  if(typeof c.brightness==='number'){setDim(c.brightness);const r=document.getElementById('brt');if(r&&document.activeElement!==r){r.value=c.brightness;$('#brtv').textContent=c.brightness+'%'}}
   // motyw wybrany w oknie na komputerze
   if(c.theme&&c.theme!==THEME_ID){applyTheme(c.theme);localStorage.theme=c.theme;refreshPicker()}
   else if(c.custom)customTheme();   // zmienione kolory motywu „Własny”

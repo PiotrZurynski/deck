@@ -159,6 +159,14 @@ pub fn block_min(id: &str) -> (u8, u8) {
     }
 }
 
+/// Jasność programu w procentach (do rysowania okna; bez kopiowania całych ustawień).
+pub fn brightness() -> u8 {
+    SET.lock().unwrap().brightness
+}
+
+/// Najniższa jasność programu (poniżej ekran byłby nieczytelny).
+pub const MIN_BRIGHTNESS: u8 = 30;
+
 /// Gotowe układy: 0 domyślny, 1 GIF (klawisze | GIF | kolumna powiadomień, pod spodem muzyka i statystyki), 2 minimalny, 3 tylko klawisze.
 pub fn preset_layout(i: usize) -> Vec<Block> {
     let b = Block::new;
@@ -205,11 +213,13 @@ pub struct Settings {
     pub margins: [u8; 4],
     /// Język interfejsu (okno, telefon): "pl", "en" albo "" = jak w Windows.
     pub lang: String,
+    /// Jasność programu w procentach (okno i telefon; 100 = bez przyciemnienia, najniżej 30).
+    pub brightness: u8,
 }
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { cam: Cam::default(), widgets: Widgets::default(), layout: preset_layout(0), image_ver: 0, image_name: String::new(), custom: CustomTheme::default(), margin_auto: true, margins: [16, 16, 20, 20], lang: String::new() }
+        Settings { cam: Cam::default(), widgets: Widgets::default(), layout: preset_layout(0), image_ver: 0, image_name: String::new(), custom: CustomTheme::default(), margin_auto: true, margins: [16, 16, 20, 20], lang: String::new(), brightness: 100 }
     }
 }
 
@@ -225,6 +235,7 @@ impl Settings {
         }
         self.layout = ok;
         self.margins = self.margins.map(|m| m.min(80));
+        self.brightness = self.brightness.clamp(MIN_BRIGHTNESS, 100);
         if !["pl", "en"].contains(&self.lang.as_str()) {
             self.lang.clear();
         }

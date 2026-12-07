@@ -758,6 +758,17 @@ async fn theme_set(body: String) -> StatusCode {
     if set_theme(body.trim()) { StatusCode::NO_CONTENT } else { StatusCode::BAD_REQUEST }
 }
 
+/// Jasność programu z telefonu (procent, 30..100); okno na komputerze i inne telefony dostają ją ze zwykłej migawki ustawień.
+async fn brightness_set(body: String) -> StatusCode {
+    match body.trim().parse::<u8>() {
+        Ok(v) => {
+            settings::update(|s| s.brightness = v);
+            StatusCode::NO_CONTENT
+        }
+        Err(_) => StatusCode::BAD_REQUEST,
+    }
+}
+
 /// Treść powiadomienia do strumienia SSE: bez znaków nowej linii (Event::data panikuje na '\r') i najwyżej 200 znaków.
 fn clean_notify(body: &str) -> String {
     body.chars().map(|c| if c == '\r' || c == '\n' { ' ' } else { c }).take(200).collect()
@@ -1260,6 +1271,7 @@ async fn server() {
         .route("/api/mic/toggle", post(mic_toggle))
         .route("/api/screen", post(screen))
         .route("/api/theme", get(theme_get).post(theme_set))
+        .route("/api/brightness", post(brightness_set))
         .route("/api/appvol/{app}/{action}", post(app_volume))
         .route("/api/notify", post(notify))
         .route("/api/events", get(events))

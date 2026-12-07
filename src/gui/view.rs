@@ -65,6 +65,8 @@ pub enum Act {
     BlockAdd(u8),
     MarginAuto,
     Theme(u8),
+    /// Suwak jasności programu (30..100%).
+    Brightness,
     /// Tryb jasny (false, słońce) albo ciemny (true, księżyc) dla bieżącego motywu.
     Mode(bool),
     Wrap(u8),
@@ -307,6 +309,7 @@ fn slider_range(a: Act) -> (f32, f32) {
         Act::Quality => (40.0, 95.0),
         Act::Margin(_) => (0.0, 80.0),
         Act::Snow => (0.0, 100.0),
+        Act::Brightness => (settings::MIN_BRIGHTNESS as f32, 100.0),
         _ => (0.0, 100.0), // Tol
     }
 }
@@ -317,6 +320,7 @@ fn slider_value(st: &Settings, a: Act) -> f32 {
         Act::Quality => st.cam.quality as f32,
         Act::Margin(i) => st.margins[i as usize] as f32,
         Act::Snow => st.cam.snow as f32,
+        Act::Brightness => st.brightness as f32,
         _ => st.widgets.image_tol as f32,
     }
 }
@@ -337,6 +341,7 @@ fn set_slider(a: Act, frac: f32, live: bool) {
         Act::Quality => s.cam.quality = ((v / 5.0).round() * 5.0) as u8,
         Act::Margin(i) => s.margins[i as usize] = v.round() as u8,
         Act::Snow => s.cam.snow = v.round() as u8,
+        Act::Brightness => s.brightness = v.round() as u8,
         _ => s.widgets.image_tol = v.round() as u8,
     };
     if live { settings::update_live(f) } else { settings::update(f) }
@@ -551,7 +556,9 @@ unsafe fn draw_left(hdc: HDC, s: f32, p: &Pal, f: &Fonts, st: &mut St, v: &View)
         const ROW_H: i32 = 50;
         let rows = crate::status::THEMES.len().div_ceil(PER_ROW) as i32;
         let extra = (rows - 1) * ROW_H;
-        card(hdc, s, &p, (20, ty, 340, ty + extra + if custom_on { 142 } else { 92 }));
+        // pod kółkami (i kolorami motywu Własny) suwak jasności programu
+        let by = ty + extra + if custom_on { 144 } else { 94 };
+        card(hdc, s, &p, (20, ty, 340, by + 40));
         text(hdc, f.small, p.dim, tr!("MOTYW", "THEME"), (px(38, s), px(ty + 10, s), px(320, s), px(ty + 28, s)), DT_LEFT | DT_VCENTER);
         if crate::status::has_modes(cur_base) {
             // tryb jasny / ciemny: słońce i księżyc w prawym górnym rogu karty (Night i Święta nie mają wariantów)
@@ -569,7 +576,7 @@ unsafe fn draw_left(hdc: HDC, s: f32, p: &Pal, f: &Fonts, st: &mut St, v: &View)
         }
         for (i, t) in crate::status::THEMES.iter().enumerate() {
             let a = Act::Theme(i as u8);
-            let tp = palette(&crate::status::join_theme(t, cur_dark));
+            let tp = palette_raw(&crate::status::join_theme(t, cur_dark));
             let cx = 52 + (i % PER_ROW) as i32 * 64;
             let cy = ty + 58 + (i / PER_ROW) as i32 * ROW_H;
             let grow = st.ease(format!("{a:?}"), if st.is_hover(a) { 3.0 } else { 0.0 });
@@ -598,7 +605,10 @@ unsafe fn draw_left(hdc: HDC, s: f32, p: &Pal, f: &Fonts, st: &mut St, v: &View)
                 st.hits.push(Hit { r: rr, a });
             }
         }
-
+        let bset = settings::get();
+        text(hdc, f.lab, p.txt, tr!("Jasność", "Brightness"), (px(36, s), px(by, s), px(110, s), px(by + 28, s)), DT_LEFT | DT_VCENTER);
+        slider(hdc, s, &p, st, Act::Brightness, 112, by, 164, frac_of(&bset, Act::Brightness));
+        text(hdc, f.lab, p.dim, &format!("{}%", bset.brightness), (px(280, s), px(by, s), px(324, s), px(by + 28, s)), DT_RIGHT | DT_VCENTER);
     }
 }
 
@@ -1276,7 +1286,7 @@ pub fn down(st: &mut St, x: i32, y: i32) -> Post {
             let c = settings::get().cam;
             st.drag = Some(Drag::Pan { x, y, p0: (c.pan_x, c.pan_y) });
         }
-        Act::Zoom | Act::Quality | Act::Tol | Act::Margin(_) | Act::Snow => {
+        Act::Zoom | Act::Quality | Act::Tol | Act::Margin(_) | Act::Snow | Act::Brightness => {
             let r = st.hits.iter().find(|h| h.a == a).map(|h| h.r).unwrap_or_default();
             let (x0, x1) = (r.0 + 8, r.2 - 8);
             st.drag = Some(Drag::Slider { a, x0, x1 });
